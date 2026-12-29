@@ -1,1 +1,101 @@
+#primero vamos a hacer el menu de opciones para el sistema de pasteleria
+print("===== SISTEMA DE PASTELERIA =====")
+print("1. Registrar pedido")
+print("2. Completar pedido")
+print("3. Añadir inventario")
+print("4. Generar lista de compras")
+print("5. Consultar inventario")
+print("6. Consultar pedidos pendientes")
+print("7. Salir")
+#asignamos la variable opcion a 0 para que el while se ejecute
+opcion = 0
+#ahora vamos a crear las listas que vamos a usar
+meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+sabores = ["Vainilla con limón",
+    "Mazapan",
+    "Cookies and cream",
+    "Chocomenta",
+    "Naranja con chocolate",
+    "Chocolate con fresas",
+    "Queso con zarzamora",
+    "Queso con nuez",
+    "Piña coco",
+    "Doble chocolate",
+    "Fresas con crema",
+    "Capuchino moka"]
+tamaños = []
+pedidos = []
 
+#una vez que tenemos las listas, vamos a crear el while para que el usuario pueda seleccionar una opción del menú
+while opcion != 7:
+    opcion = int(input("ahora, que quiere hacer (una opción): ")) 
+#si se elecciona la opcion 1 entramos al registro del pedido
+    if opcion == 1:
+        print("Registrar pedido")
+#primero se registra el nombre del cliente, este no tiene ninuga validación, ya que puede ser cualquier nombre
+        nombre = input("Ingrese el nombre del cliente: ")
+#igualmente se registra una tematica para sea. mas facil de reconocer el pastel, este tampoco tiene validación
+        tematica = input("Ingrese el tematica del pastel: ")
+#luego el sabor, si tiene validación, ya que solo puede ser uno de los sabores de la lista
+        sabor = input("Ingrese el sabor del pastel: ")
+        while sabor.lower() not in [s.lower() for s in sabores]:
+            print("Ese sabor no existe. Intente nuevamente.")
+            sabor = input("Ingrese el sabor del pastel: ")
+#vamos a hacer lo mismo con la fecha de entrega y la vamos a dividir entre dia y mes 
+        while True:
+            try:
+                dia = int(input("Ingrese el día de entrega en numero: "))
+                if dia < 1 or dia > 31:
+                    raise ValueError
+                break
+            except ValueError:
+                print("Día inválido. Intente nuevamente.")
+
+
+        mes = input("Ingrese el mes de entrega: ")
+        while mes not in meses:
+            print("Mes inválido. Intente nuevamente.")
+            mes = input("Ingrese el mes de entrega: ")
+
+        fecha = str(dia) + " de " + mes  # Concatenar día y mes
+#finalemnte pedimos el numero de personas, este tiene validación para que no sea negativo o cero
+        while True:
+            try:
+                personas = int(input("Ingrese el número de personas en numero: "))
+                if personas <= 0:
+                    raise ValueError
+                break
+            except ValueError:
+                print("Número de personas inválido. Intente nuevamente.")
+
+        print("Pedido registrado correctamente")
+        print("Cliente:", nombre)
+        print("tematica:", tematica)
+        print("Fecha de entrega:", fecha)
+        print("Personas:", personas)
+#ahora que tenemos registrado el pedido lo agregamos a la lista de pedidos
+        pedido = {
+            "nombre": nombre,
+            "tipo_pastel": tematica,
+            "sabor": sabor,
+            "fecha": fecha,
+            "personas": personas
+        }
+        pedidos.append(pedido)
+
+        print("Pedidos registrados:", len(pedidos))
+
+    elif opcion == 2:
+        print("Completar pedido")
+    elif opcion == 3:
+        print("Añadir inventario")
+    elif opcion == 4:
+        print("Generar lista de compras")
+    elif opcion == 5:
+        print("Consultar inventario")
+    elif opcion == 6:
+        print("Consultar pedidos pendientes")
+    elif opcion == 7:
+        print("Salir")
+    else:
+        print("Opción inválida. Por favor, seleccione una opción válida.")
