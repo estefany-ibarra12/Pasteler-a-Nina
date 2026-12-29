@@ -99,3 +99,5 @@ while opcion != 7:
         print("Salir")
     else:
         print("Opción inválida. Por favor, seleccione una opción válida.")
+
+         
