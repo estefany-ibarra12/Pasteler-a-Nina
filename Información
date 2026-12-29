@@ -1,1 +1,38 @@
 
+1. Datos generales
+
+Nombre del proyecto: Sistema de gestión de inventario y costeo para una pastelería bajo pedido.
+Nombre del equipo e integrantes: 
+Estefany Ibarra de Santiago
+Samuel Emiliano Pérez Montiel
+Jesus Emilio Lopez Munive
+2. Problema
+
+En una pastelería real con aproximadamente 10 años de experiencia elaborando pasteles personalizados bajo pedido, llevar el control de insumos de forma manual dificulta conocer con exactitud las existencias disponibles, calcular el costo real de cada pastel (incluyendo ingredientes, empaques y decoración) y determinar con precisión qué materiales faltan antes de producir. Este sistema será utilizado por la propietaria del negocio para registrar entradas y salidas del almacén, calcular costos y precios de venta sugeridos según el margen de utilidad deseado, y generar automáticamente listas de compras a partir de los pasteles que debe elaborar.
+
+3. Entidades principales
+
+insumo: Catálogo de todos los ingredientes, empaques y elementos de decoración utilizados en la pastelería, incluyendo su categoría, unidad de medida, costo unitario y existencia actual.
+receta: Catálogo de los pasteles que se elaboran bajo pedido, junto con el margen de utilidad establecido por la usuaria para calcular el precio de venta sugerido (aplicando la relación \text{Precio} = \frac{\text{Costo}}{1 - \text{margen}}).
+detalle_receta: Define los insumos y las cantidades exactas requeridas para elaborar una unidad de cada pastel. Una receta tiene muchos registros en detalle_receta, y un insumo puede participar en muchos registros de detalle_receta.
+pedido: Registra los pasteles que se necesitan elaborar y la cantidad de unidades solicitadas, lo que permite calcular los insumos totales requeridos y compararlos con el almacén para generar la lista de compras. Una receta puede estar asociada a muchos pedido.
+movimiento_inventario: Registra las entradas por compra y las salidas por consumo de insumos. Un insumo tiene muchos registros en movimiento_inventario, y un pedido puede generar muchos movimientos de salida por consumo.
+4. Tabla de movimientos
+
+Nombre de la tabla y qué se registra en ella: movimiento_inventario. Registra de manera continua cada entrada de insumos al almacén por compra y cada salida por consumo en la elaboración de pasteles.
+Qué representa exactamente un registro: Una operación individual de entrada o salida de un insumo específico en una fecha determinada (por ejemplo, la compra de 30 huevos o el consumo de 10 huevos para elaborar un pastel).
+Datos numéricos que se guardarán en cada registro (además de la fecha): Además de la fecha del movimiento (fecha), cada registro almacenará la cantidad de insumo que entra o sale, el costo_unitario vigente al momento de la operación y el monto_total del movimiento.
+Catálogos con los que se relaciona: Se relaciona mediante llaves foráneas con el catálogo insumo (obligatorio, para identificar el ingrediente, empaque o decoración) y con pedido (opcional en el caso de entradas por compra, para vincular las salidas de consumo con los pasteles elaborados).
+5. Programación orientada a objetos
+
+Se implementará una jerarquía de clases a partir de una clase base abstracta llamada Insumo, que agrupará los atributos comunes (identificador, nombre, unidad de medida, costo unitario y existencia actual) y de la cual heredarán tres subclases concretas: Ingrediente, Empaque y Decoracion.
+
+El polimorfismo se aplicará en dos comportamientos que varían según el tipo de insumo:
+
+Cálculo del costo de uso en una receta (calcular_costo_uso): Ingrediente permite cantidades fraccionables (como gramos o mililitros) y puede contemplar un porcentaje de merma asociado a la preparación; Empaque (como cajas o bases) calcula el costo únicamente por piezas enteras redondeando hacia arriba; y Decoracion (como flores o figuras decorativas) calcula el costo por unidad o paquete considerando el tipo de uso del material.
+Cálculo de cantidad faltante para la lista de compras (calcular_faltante): Al comparar la cantidad requerida con la existencia en almacén, Ingrediente devuelve el faltante exacto en su unidad de medida, mientras que Empaque y Decoracion aseguran que la cantidad sugerida a comprar corresponda siempre a unidades enteras.
+6. Preguntas
+
+¿Cuál es el gasto total (SUM) y el costo promedio por compra (AVG) de insumos por categoría (ingredientes, empaques y decoración) en cada mes?
+¿Cuáles son los insumos que registran el mayor número de movimientos de salida (COUNT) y la mayor cantidad total consumida (SUM) durante un periodo determinado?
+¿Cuál es el costo promedio de insumos consumidos (AVG) por cada tipo de pastel (receta) a partir de los movimientos de salida asociados a pedidos elaborados?
