@@ -64,3 +64,27 @@ class InsumoRepositorioMemoria(InsumoRepositorio):
         )
 
         return insumo
+
+    def registrar_salida(self, id_insumo, id_pedido, cantidad):
+
+        from decimal import Decimal
+
+        cantidad = Decimal(str(cantidad))
+
+        if not cantidad.is_finite() or cantidad <= 0:
+            raise ValueError("La cantidad debe ser mayor que cero.")
+
+        if id_pedido is None:
+            raise ValueError("Debes indicar el pedido.")
+
+        insumo = self.obtener_por_id(id_insumo)
+
+        if insumo is None:
+            raise ValueError("El insumo no existe.")
+
+        if cantidad > insumo.existencia:
+            raise ValueError("Existencia insuficiente.")
+
+        insumo.existencia -= cantidad
+
+        return insumo

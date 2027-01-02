@@ -145,4 +145,58 @@ class InsumoRepositorioPostgreSQL(InsumoRepositorio):
 
         return insumo_actualizado
 
-    
+    def registrar_salida(self, id_insumo, id_pedido, cantidad):
+
+        cantidad = Decimal(str(cantidad))
+
+        if not cantidad.is_finite() or cantidad <= 0:
+            raise ValueError("La cantidad debe ser mayor que cero.")
+
+        if id_pedido is None:
+            raise ValueError("Debes indicar el pedido.")
+
+        with obtener_conexion() as conexion:
+            with conexion.cursor() as cursor:
+
+                cursor.execute("""
+                    SELECT existencia, costo_unitario
+                    FROM insumo
+                    WHERE id_insumo = %s
+                    FOR UPDATE;
+                """, (id_insumo,))
+
+                registro = cursor.fetchone()
+
+                if registro is None:
+                    raise ValueError("El insumo no existe.")
+
+                existencia = Decimal(str(registro[0]))
+                costo = Decimal(str(registro[1]))
+
+                if cantidad > existencia:
+                    raise ValueError("Existencia insuficiente.")
+
+                cursor.execute("""
+                    INSERT INTO movimiento_inventario (
+                        tipo_movimiento, id_insumo, id_pedido,
+                        cantidad, costo_unitario
+                    )
+                    VALUES ('Salida', %s, %s, %s, %s);
+                """, (id_insumo, id_pedido, cantidad, costo))
+
+                cursor.execute("""
+                    UPDATE insumo
+                    SET existencia = existencia - %s
+                    WHERE id_insumo = %s;
+                """, (cantidad, id_insumo))
+
+                cursor.execute("""
+                    SELECT id_insumo, nombre, categoria, existencia,
+                        unidad_medida, costo_unitario, stock_minimo
+                    FROM insumo
+                    WHERE id_insumo = %s;
+                """, (id_insumo,))
+
+                actualizado = crear_insumo(cursor.fetchone())
+
+        return actualizado

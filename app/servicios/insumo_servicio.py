@@ -19,3 +19,8 @@ class InsumoServicio:
             cantidad,
             costo_unitario
         )
+
+    def registrar_salida(self, id_insumo, id_pedido, cantidad):
+        return self.repositorio.registrar_salida(
+            id_insumo, id_pedido, cantidad
+        )

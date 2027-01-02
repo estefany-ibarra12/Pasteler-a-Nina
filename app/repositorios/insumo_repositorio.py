@@ -16,4 +16,6 @@ class InsumoRepositorio(ABC):
     def registrar_entrada(self, id_insumo, cantidad, costo_unitario):
         pass
 
-   
+    @abstractmethod
+    def registrar_salida(self, id_insumo, id_pedido, cantidad):
+        pass
