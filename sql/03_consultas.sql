@@ -83,6 +83,7 @@ WITH costo_por_pedido AS (
         ON p.id_pedido = m.id_pedido
 
     WHERE m.tipo_movimiento = 'Salida'
+    AND p.estado = 'Completado'
 
     GROUP BY
         p.id_pedido,

@@ -54,7 +54,11 @@ class Reportes:
                         JOIN movimiento_inventario m
                             ON p.id_pedido = m.id_pedido
                         WHERE m.tipo_movimiento = 'Salida'
-                        GROUP BY p.id_pedido, p.id_receta, p.cantidad
+                        AND p.estado = 'Completado'
+                        GROUP BY
+                            p.id_pedido,
+                            p.id_receta,
+                            p.cantidad
                     )
                     SELECT
                         r.nombre,
