@@ -164,14 +164,24 @@ SELECT
     p.id_pedido,
     dr.cantidad * p.cantidad,
     i.costo_unitario
-
 FROM pedido p
-
 JOIN detalle_receta dr
     ON p.id_receta = dr.id_receta
-
 JOIN insumo i
     ON dr.id_insumo = i.id_insumo;
+
+
+-- 6.1. MARCAR COMO COMPLETADOS LOS PEDIDOS
+-- QUE YA TIENEN SALIDAS DE INVENTARIO
+
+UPDATE pedido p
+SET estado = 'Completado'
+WHERE EXISTS (
+    SELECT 1
+    FROM movimiento_inventario m
+    WHERE m.id_pedido = p.id_pedido
+    AND m.tipo_movimiento = 'Salida'
+);
 
 
 -- 7. ACTUALIZAR EXISTENCIAS
